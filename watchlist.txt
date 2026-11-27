@@ -1,0 +1,12 @@
+# US examples; add/remove symbols. Korean tickers use .KS (KOSPI) or .KQ (KOSDAQ)
+NVDA
+MSFT
+GOOGL
+AMZN
+META
+PLTR
+RKLB
+RDW
+IONQ
+TEM
+HIMS
