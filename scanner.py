@@ -19,6 +19,9 @@ CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "")
 WATCHLIST_FILE = Path(os.getenv("WATCHLIST_FILE", "watchlist.txt"))
 SCAN_INTERVAL = int(os.getenv("SCAN_INTERVAL_SECONDS", "3600"))
 MIN_SCORE = float(os.getenv("MIN_SCORE", "65"))
+GEOPOLITICAL_RISK_HIGH = os.getenv("GEOPOLITICAL_RISK_HIGH", "0") == "1"   # 큰 지정학 이벤트 때 "1"로 (수동 스위치)
+REGIME_ADJ = {"AGGRESSIVE": -5, "NEUTRAL": 0, "DEFENSIVE": 10}          # 시장 상태별 알림 기준 가감
+INSIDER_DAYS = 90
 
 def telegram(text):
     """전송 성공(또는 콘솔 출력)이면 True. 에러 로그에 토큰이 찍히지 않도록 예외 내용은 숨김."""
@@ -163,7 +166,67 @@ def macro():
     except Exception: out["CNN_FearGreed"]="Unavailable (unofficial endpoint)"
     return out
 
-def report(ticker,m,f,s,notes,mac):
+def _hist(ticker, period, min_rows):
+    try:
+        df=yf.Ticker(ticker).history(period=period, interval="1d", auto_adjust=True).dropna(subset=["Close"])
+        return df if len(df)>=min_rows else None
+    except Exception:
+        return None
+
+def market_regime(index_symbol="^GSPC"):
+    """시장 상태 판정: 지수 200일선, VIX, 10년물 금리 추세, 유가 급등, 수동 지정학 경고."""
+    idx=_hist(index_symbol,"2y",210); vix=_hist("^VIX","6mo",25)
+    tnx=_hist("^TNX","6mo",25); oil=_hist("CL=F","6mo",25)
+    pts=0; used=0; notes=[]
+    if idx is not None:
+        used+=1
+        above=idx["Close"].iloc[-1]>idx["Close"].rolling(200).mean().iloc[-1]
+        pts+=2 if above else 0
+        notes.append("지수 200일선 "+("위" if above else "아래"))
+    if vix is not None:
+        used+=1
+        v=float(vix["Close"].iloc[-1])
+        pts+=2 if v<20 else (1 if v<30 else 0)
+        if v<float(vix["Close"].iloc[-6]): pts+=1
+        notes.append(f"VIX {v:.1f}")
+    if tnx is not None:
+        used+=1
+        raw=float(tnx["Close"].iloc[-1]); y=raw/10 if raw>20 else raw
+        falling=raw<float(tnx["Close"].tail(20).mean())
+        pts+=1 if falling else 0
+        pts-=1 if y>5.0 else 0
+        notes.append(f"10년물 {y:.2f}% ({'하락' if falling else '상승'}추세)")
+    if oil is not None:
+        used+=1
+        o=float(oil["Close"].iloc[-1]); spike=o>1.08*float(oil["Close"].tail(20).mean())
+        pts-=1 if spike else 0
+        notes.append(f"WTI {o:.1f}"+(" (급등)" if spike else ""))
+    if GEOPOLITICAL_RISK_HIGH:
+        pts-=2; notes.append("지정학 리스크 수동 경고 ON")
+    if used==0:
+        return "NEUTRAL",0,["시장 상태 데이터 없음 -> 기본 기준 적용"]
+    mode="AGGRESSIVE" if pts>=4 else ("NEUTRAL" if pts>=2 else "DEFENSIVE")
+    return mode,pts,notes
+
+def insider_summary(t):
+    if t.endswith((".KS",".KQ")):
+        return "내부자 거래: 한국 종목은 DART에서 직접 확인"
+    try:
+        df=yf.Ticker(t).insider_transactions
+        if df is None or df.empty: return "내부자 거래: 데이터 없음"
+        date_col=next((c for c in df.columns if "Date" in c),None)
+        if date_col:
+            d=pd.to_datetime(df[date_col],errors="coerce")
+            df=df[d>=pd.Timestamp.now()-pd.Timedelta(days=INSIDER_DAYS)]
+        col="Text" if "Text" in df.columns else ("Transaction" if "Transaction" in df.columns else None)
+        if col is None: return "내부자 거래: 형식 확인 불가"
+        text=df[col].astype(str).str.lower()
+        buys=int(text.str.contains("purchase|buy").sum()); sells=int(text.str.contains("sale|sell").sum())
+        return f"내부자 거래(최근 {INSIDER_DAYS}일): 매수 {buys}건 / 매도 {sells}건"
+    except Exception:
+        return "내부자 거래: 확인 실패"
+
+def report(ticker,m,f,s,notes,mac,ins=None):
     p=m["price"]; target=f.get("targetMeanPrice")
     upside=(target/p-1)*100 if isinstance(target,(int,float)) and p else None
     supports=sorted([x for x in [m["bb_low"],m["ma20"],m["ma50"],m["ma200"],m["poc"],*m["fib"].values()] if x<p], reverse=True)
@@ -177,6 +240,7 @@ def report(ticker,m,f,s,notes,mac):
       "지지 후보: "+", ".join(fmt(x) for x in supports[:4])+" | 저항 후보: "+", ".join(fmt(x) for x in resist[:4]),
       f"Forward PE {f.get('forwardPE')} | 매출성장 {f.get('revenueGrowth')} | 이익성장 {f.get('earningsGrowth')} | FCF {f.get('freeCashflow')}",
       f"기관컨센서스 평균목표가 {fmt(target)}" + (f" ({upside:+.1f}%)" if upside is not None else " (없음/검증 필요)"),
+      *([ins] if ins else []),
       "점수근거: "+", ".join(notes) if notes else "점수 근거 데이터 부족",
       "⚠️ 데이터는 yfinance 등 비공식/지연 데이터일 수 있습니다. 목표가·재무정보는 출처와 시점 별도 검증 필요."]
     return "\n".join(lines)
@@ -184,7 +248,10 @@ def report(ticker,m,f,s,notes,mac):
 def run_scan():
     state=load_state(); old=state.get("signals",{})
     mac=macro()
+    mode,pts,rnotes=market_regime()
+    thr=MIN_SCORE+REGIME_ADJ[mode]
     macroline="🌎 시장 매크로 | "+ " | ".join(f"{k}={v}" for k,v in mac.items())
+    macroline+=f"\n🧭 시장 상태: {mode} (점수 {pts}) | 알림 기준 {thr:g}점 | "+" · ".join(rnotes)
     telegram(macroline)
     new={}
     for t in symbols():
@@ -192,15 +259,16 @@ def run_scan():
             df=fetch_history(t)
             if df is None: logging.info("Skip insufficient data %s",t); continue
             m=indicators(df); f=fundamentals(t); s,notes=score(m,f)
-            key=f"{t}:{s>=MIN_SCORE}"
-            new[t]={"score":s,"qualified":s>=MIN_SCORE,"price":m["price"],"date":m["timestamp"]}
+            key=f"{t}:{s>=thr}"
+            new[t]={"score":s,"qualified":s>=thr,"price":m["price"],"date":m["timestamp"]}
             # alert only new qualifying tickers or score changes >= 10, and threshold-crossing
             prev=old.get(t,{})
-            changed=(s>=MIN_SCORE and (not prev.get("qualified") or abs(s-prev.get("score",0))>=10))
+            changed=(s>=thr and (not prev.get("qualified") or abs(s-prev.get("score",0))>=10))
             if changed:
-                if not telegram("🟢 퀀트 조건 충족/변화\n"+report(t,m,f,s,notes,mac)):
+                ins=insider_summary(t)
+                if not telegram("🟢 퀀트 조건 충족/변화\n"+report(t,m,f,s,notes,mac,ins)):
                     new[t]["qualified"]=False  # 전송 실패 시 다음 실행에서 다시 시도
-            elif s>=MIN_SCORE:
+            elif s>=thr:
                 logging.info("%s score %s; no material change alert",t,s)
         except Exception as e:
             logging.exception("Scan failed for %s",t)
