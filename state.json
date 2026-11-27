@@ -1,0 +1,71 @@
+{
+  "signals": {
+    "NVDA": {
+      "score": 44,
+      "qualified": false,
+      "price": 150.49000549316406,
+      "date": "2026-11-27 00:00:00-05:00"
+    },
+    "MSFT": {
+      "score": 46,
+      "qualified": false,
+      "price": 492.8500061035156,
+      "date": "2026-11-27 00:00:00-05:00"
+    },
+    "GOOGL": {
+      "score": 41,
+      "qualified": false,
+      "price": 274.9599914550781,
+      "date": "2026-11-27 00:00:00-05:00"
+    },
+    "AMZN": {
+      "score": 27,
+      "qualified": false,
+      "price": 254.1199951171875,
+      "date": "2026-11-27 00:00:00-05:00"
+    },
+    "META": {
+      "score": 56,
+      "qualified": false,
+      "price": 628.9600219726562,
+      "date": "2026-11-27 00:00:00-05:00"
+    },
+    "PLTR": {
+      "score": 46,
+      "qualified": false,
+      "price": 172.1699981689453,
+      "date": "2026-11-27 00:00:00-05:00"
+    },
+    "RKLB": {
+      "score": 34,
+      "qualified": false,
+      "price": 50.880001068115234,
+      "date": "2026-11-27 00:00:00-05:00"
+    },
+    "RDW": {
+      "score": 29,
+      "qualified": false,
+      "price": 6.429999828338623,
+      "date": "2026-11-27 00:00:00-05:00"
+    },
+    "IONQ": {
+      "score": 27,
+      "qualified": false,
+      "price": 24.969999313354492,
+      "date": "2026-11-27 00:00:00-05:00"
+    },
+    "TEM": {
+      "score": 30,
+      "qualified": false,
+      "price": 55.90999984741211,
+      "date": "2026-11-27 00:00:00-05:00"
+    },
+    "HIMS": {
+      "score": 30,
+      "qualified": false,
+      "price": 15.0,
+      "date": "2026-11-27 00:00:00-05:00"
+    }
+  },
+  "last_scan": "2026-11-27T22:00:49.231265+00:00"
+}
