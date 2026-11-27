@@ -3,7 +3,6 @@ name: stock-scan
 on:
   schedule:
     - cron: '30 21 * * 1-5'
-    - cron: '0 7 * * 1-5'
   workflow_dispatch:
 
 permissions:
@@ -18,24 +17,15 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
-      - name: Pick market
-        id: m
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "args=--market all --always-report" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.schedule }}" = "30 21 * * 1-5" ]; then
-            echo "args=--market us" >> "$GITHUB_OUTPUT"
-          else
-            echo "args=--market kr" >> "$GITHUB_OUTPUT"
-          fi
       - name: Run scanner
         env:
+          RUN_ONCE: '1'
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python scanner_v3.py ${{ steps.m.outputs.args }}
+        run: python scanner.py
       - name: Save state
         run: |
           git config user.name "scanner-bot"
           git config user.email "scanner-bot@users.noreply.github.com"
-          git add alerts_state.json || true
+          git add state.json || true
           git diff --cached --quiet || (git commit -m "update state" && git push)
