@@ -67,5 +67,157 @@
       "date": "2026-11-27 00:00:00-05:00"
     }
   },
-  "last_scan": "2026-11-29T21:05:40.530945+00:00"
+  "last_scan": "2026-11-29T21:16:14.982465+00:00",
+  "disc": {
+    "CART": {
+      "score": 67,
+      "qualified": true,
+      "price": 57.599998474121094,
+      "date": "2026-11-27 00:00:00"
+    },
+    "WTS": {
+      "score": 67,
+      "qualified": true,
+      "price": 356.94000244140625,
+      "date": "2026-11-27 00:00:00"
+    },
+    "MBIN": {
+      "score": 64,
+      "qualified": false,
+      "price": 50.099998474121094,
+      "date": "2026-11-27 00:00:00"
+    },
+    "SBSI": {
+      "score": 64,
+      "qualified": false,
+      "price": 33.08000183105469,
+      "date": "2026-11-27 00:00:00"
+    },
+    "INDB": {
+      "score": 62,
+      "qualified": false,
+      "price": 81.73999786376953,
+      "date": "2026-11-27 00:00:00"
+    },
+    "PAYO": {
+      "score": 59,
+      "qualified": false,
+      "price": 7.190000057220459,
+      "date": "2026-11-27 00:00:00"
+    },
+    "ATI": {
+      "score": 57,
+      "qualified": false,
+      "price": 181.39999389648438,
+      "date": "2026-11-27 00:00:00"
+    },
+    "CPF": {
+      "score": 57,
+      "qualified": false,
+      "price": 37.689998626708984,
+      "date": "2026-11-27 00:00:00"
+    },
+    "TRST": {
+      "score": 57,
+      "qualified": false,
+      "price": 57.369998931884766,
+      "date": "2026-11-27 00:00:00"
+    },
+    "ASB": {
+      "score": 54,
+      "qualified": false,
+      "price": 29.709999084472656,
+      "date": "2026-11-27 00:00:00"
+    },
+    "OPCH": {
+      "score": 52,
+      "qualified": false,
+      "price": 31.68000030517578,
+      "date": "2026-11-27 00:00:00"
+    },
+    "WEX": {
+      "score": 52,
+      "qualified": false,
+      "price": 185.30999755859375,
+      "date": "2026-11-27 00:00:00"
+    },
+    "PTON": {
+      "score": 52,
+      "qualified": false,
+      "price": 5.610000133514404,
+      "date": "2026-11-27 00:00:00"
+    },
+    "STBA": {
+      "score": 52,
+      "qualified": false,
+      "price": 49.88999938964844,
+      "date": "2026-11-27 00:00:00"
+    },
+    "PB": {
+      "score": 49,
+      "qualified": false,
+      "price": 71.12000274658203,
+      "date": "2026-11-27 00:00:00"
+    },
+    "RNR": {
+      "score": 45,
+      "qualified": false,
+      "price": 343.5400085449219,
+      "date": "2026-11-27 00:00:00"
+    },
+    "CZR": {
+      "score": 44,
+      "qualified": false,
+      "price": 29.389999389648438,
+      "date": "2026-11-27 00:00:00"
+    },
+    "TRNO": {
+      "score": 44,
+      "qualified": false,
+      "price": 66.58000183105469,
+      "date": "2026-11-27 00:00:00"
+    },
+    "SYNA": {
+      "score": 44,
+      "qualified": false,
+      "price": 117.2699966430664,
+      "date": "2026-11-27 00:00:00"
+    },
+    "BANR": {
+      "score": 44,
+      "qualified": false,
+      "price": 70.1500015258789,
+      "date": "2026-11-27 00:00:00"
+    },
+    "CWT": {
+      "score": 44,
+      "qualified": false,
+      "price": 50.52000045776367,
+      "date": "2026-11-27 00:00:00"
+    },
+    "EPC": {
+      "score": 44,
+      "qualified": false,
+      "price": 28.670000076293945,
+      "date": "2026-11-27 00:00:00"
+    },
+    "FULT": {
+      "score": 44,
+      "qualified": false,
+      "price": 23.1200008392334,
+      "date": "2026-11-27 00:00:00"
+    },
+    "FIBK": {
+      "score": 37,
+      "qualified": false,
+      "price": 36.650001525878906,
+      "date": "2026-11-27 00:00:00"
+    },
+    "OGN": {
+      "score": 32,
+      "qualified": false,
+      "price": 13.850000381469727,
+      "date": "2026-11-27 00:00:00"
+    }
+  }
 }
