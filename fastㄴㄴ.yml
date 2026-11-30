@@ -1,0 +1,45 @@
+name: fast-alert
+
+on:
+  schedule:
+    # 평일 매시간 7분 (UTC 00:00~21:59 = 한국시간 오전 9시 ~ 다음날 오전 7시)
+    # 더 아끼려면 '7 0-21/2 * * 1-5' (2시간마다)
+    - cron: '7 0-21 * * 1-5'
+  workflow_dispatch:           # 수동 실행 버튼
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fast-alert
+  cancel-in-progress: false
+
+jobs:
+  fast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+      - run: pip install yfinance pandas numpy requests
+      - name: Run fast alert
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FAST_STOCK_MOVE: '5'     # 종목 일간 변동 알림 기준(%)
+          FAST_VIX_MOVE: '10'      # VIX 일간 상승 알림 기준(%)
+          FAST_NEWS_MAX: '6'       # 한 번에 보내는 뉴스 최대 개수
+        run: python fast_alert.py
+      - name: Save state
+        run: |
+          git config user.name "scanner-bot"
+          git config user.email "scanner-bot@users.noreply.github.com"
+          git add fast_state.json || true
+          if ! git diff --cached --quiet; then
+            git commit -m "update fast state"
+            git pull --rebase -X theirs origin main
+            git push
+          fi
