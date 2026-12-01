@@ -15,21 +15,24 @@ concurrency:
 jobs:
   fast:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
           cache: 'pip'
-      - run: pip install yfinance pandas numpy requests
-      - name: Run fast alert
+      - run: pip install requests yfinance
+      - name: Run news alert
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          FAST_STOCK_MOVE: '5'
-          FAST_VIX_MOVE: '10'
-          FAST_NEWS_MAX: '6'
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: 'claude-haiku-5-5'
+          MAX_SEND: '8'
+          DEEP_SUMMARY: '1'
+          DEEP_MAX: '3'
+          COMPANY_NEWS: '1'
         run: python fast_alert.py
       - name: Save state
         run: |
