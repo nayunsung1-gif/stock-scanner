@@ -67,16 +67,16 @@
       "date": "2026-12-24 00:00:00-05:00"
     }
   },
-  "last_scan": "2026-12-24T22:06:50.341948+00:00",
+  "last_scan": "2026-12-25T22:03:26.972014+00:00",
   "disc": {
     "PFGC": {
-      "score": 52,
+      "score": 39,
       "qualified": false,
       "price": 111.33000183105469,
       "date": "2026-12-24 00:00:00"
     },
     "TXNM": {
-      "score": 52,
+      "score": 39,
       "qualified": false,
       "price": 59.310001373291016,
       "date": "2026-12-24 00:00:00"
@@ -88,109 +88,109 @@
       "date": "2026-12-24 00:00:00"
     },
     "BMRN": {
-      "score": 62,
-      "qualified": true,
+      "score": 47,
+      "qualified": false,
       "price": 63.650001525878906,
       "date": "2026-12-24 00:00:00"
     },
     "BILL": {
-      "score": 52,
+      "score": 47,
       "qualified": false,
       "price": 61.709999084472656,
       "date": "2026-12-24 00:00:00"
     },
     "ASH": {
-      "score": 48,
+      "score": 43,
       "qualified": false,
       "price": 71.77999877929688,
       "date": "2026-12-24 00:00:00"
     },
     "ESNT": {
-      "score": 59,
+      "score": 39,
       "qualified": false,
       "price": 65.43000030517578,
       "date": "2026-12-24 00:00:00"
     },
     "BTSG": {
-      "score": 57,
+      "score": 39,
       "qualified": false,
       "price": 69.2300033569336,
       "date": "2026-12-24 00:00:00"
     },
     "SKY": {
-      "score": 52,
+      "score": 47,
       "qualified": false,
       "price": 93.19999694824219,
       "date": "2026-12-24 00:00:00"
     },
     "REXR": {
-      "score": 27,
+      "score": 39,
       "qualified": false,
       "price": 37.529998779296875,
       "date": "2026-12-24 00:00:00"
     },
     "TOST": {
-      "score": 67,
-      "qualified": true,
+      "score": 39,
+      "qualified": false,
       "price": 34.369998931884766,
       "date": "2026-12-24 00:00:00"
     },
     "HCI": {
-      "score": 61,
-      "qualified": true,
+      "score": 43,
+      "qualified": false,
       "price": 181.0,
       "date": "2026-12-24 00:00:00"
     },
     "CHYM": {
-      "score": 61,
-      "qualified": true,
+      "score": 41,
+      "qualified": false,
       "price": 34.005001068115234,
       "date": "2026-12-24 00:00:00"
     },
     "URBN": {
-      "score": 53,
+      "score": 40,
       "qualified": false,
       "price": 67.3499984741211,
       "date": "2026-12-24 00:00:00"
     },
     "EPR": {
-      "score": 52,
+      "score": 39,
       "qualified": false,
       "price": 60.779998779296875,
       "date": "2026-12-24 00:00:00"
     },
     "OPCH": {
-      "score": 52,
+      "score": 39,
       "qualified": false,
       "price": 31.530000686645508,
       "date": "2026-12-24 00:00:00"
     },
     "MCRI": {
-      "score": 50,
+      "score": 40,
       "qualified": false,
-      "price": 104.99500274658203,
+      "price": 105.0,
       "date": "2026-12-24 00:00:00"
     },
     "BRKR": {
-      "score": 44,
+      "score": 39,
       "qualified": false,
       "price": 59.0,
       "date": "2026-12-24 00:00:00"
     },
     "LAMR": {
-      "score": 44,
+      "score": 39,
       "qualified": false,
       "price": 153.75,
       "date": "2026-12-24 00:00:00"
     },
     "LNTH": {
-      "score": 44,
+      "score": 39,
       "qualified": false,
       "price": 102.44999694824219,
       "date": "2026-12-24 00:00:00"
     },
     "CUZ": {
-      "score": 42,
+      "score": 39,
       "qualified": false,
       "price": 30.049999237060547,
       "date": "2026-12-24 00:00:00"
@@ -214,7 +214,7 @@
       "date": "2026-12-24 00:00:00"
     },
     "ALV": {
-      "score": 32,
+      "score": 39,
       "qualified": false,
       "price": 119.83000183105469,
       "date": "2026-12-24 00:00:00"
